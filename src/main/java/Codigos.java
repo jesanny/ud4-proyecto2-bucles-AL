@@ -68,8 +68,19 @@ public class Codigos {
      * @return el dígito de control (de 0 a 9)
      */
     public static int calcularDigitoControl(int numero) {
-        // TODO
-        return 0;
+       int suma = 0;
+       int peso = 3;
+
+       do {
+           suma += numero % 10 * peso;
+           numero = numero / 10;
+           if (peso == 3){
+               peso = 1;
+           }else {
+               peso = 3;
+           }
+       } while (numero > 0);
+       return (10 - (suma % 10)) % 10;
     }
 
     /**
