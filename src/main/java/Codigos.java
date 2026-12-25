@@ -89,8 +89,7 @@ public class Codigos {
      * control. Ejemplo: 1234 -> 12348
      */
     public static int generarCodigo(int numero) {
-        // TODO
-        return 0;
+       return numero *  10 + calcularDigitoControl(numero);
     }
 
     /**
