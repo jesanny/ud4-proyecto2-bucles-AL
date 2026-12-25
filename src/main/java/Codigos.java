@@ -99,7 +99,14 @@ public class Codigos {
      * @return true si el código es válido
      */
     public static boolean esCodigoValido(int codigo) {
-        // TODO
-        return false;
+
+        int resto = codigo / 10;
+        int ultima = codigo % 10;
+
+        if (codigo < 10){
+            return false;
+        }
+        return calcularDigitoControl(resto) == ultima;
+
     }
 }
