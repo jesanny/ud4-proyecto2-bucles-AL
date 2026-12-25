@@ -14,8 +14,14 @@ public class Codigos {
      * @return cuántas cifras tiene (el 0 tiene una cifra)
      */
     public static int contarCifras(int numero) {
-        // TODO
-        return 0;
+       int  cifras = 0;
+
+        do{
+            cifras++;
+            numero = numero / 10;
+        }
+        while(numero > 0);
+        return cifras;
     }
 
     /**
@@ -23,8 +29,13 @@ public class Codigos {
      * @return la suma de sus cifras. Ejemplo: 1234 -> 10
      */
     public static int sumarCifras(int numero) {
-        // TODO
-        return 0;
+       int suma = 0;
+
+       do {
+           suma += numero % 10;
+           numero= numero / 10;
+       } while (numero > 0);
+       return suma;
     }
 
     /**
@@ -37,8 +48,11 @@ public class Codigos {
      * @return su raíz digital (de 0 a 9)
      */
     public static int calcularRaizDigital(int numero) {
-        // TODO
-        return 0;
+       if (numero < 10){
+           return numero;
+       }
+       int suma = sumarCifras(numero) ;
+       return calcularRaizDigital(suma);
     }
 
     /**
