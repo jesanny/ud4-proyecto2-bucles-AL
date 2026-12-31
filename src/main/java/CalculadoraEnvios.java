@@ -32,8 +32,19 @@ public class CalculadoraEnvios {
      * @return el precio en euros
      */
     public double calcularPrecio(double peso) {
-        // TODO
-        return 0;
+        int kilos = (int) Math.ceil (peso);
+       double precio = PRECIO_BASE;
+
+       for (int i = 1 ; i <= kilos; i++) {
+           if (i <= 5){
+               precio += PRECIO_KILO_TRAMO1;
+           }else if (i <= 10){
+               precio += PRECIO_KILO_TRAMO2;
+           }else {
+               precio += PRECIO_KILO_TRAMO3;
+           }
+       }
+        return Math.round(precio * 100) / 100.0;
     }
 
     /**
