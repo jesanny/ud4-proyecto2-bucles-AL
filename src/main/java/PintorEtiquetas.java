@@ -18,8 +18,15 @@ public class PintorEtiquetas {
      * </pre>
      */
     public String dibujarCaja(int ancho, int alto) {
-        // TODO
-        return "";
+      String tapa = "+" + repetir('-', ancho) + "+\n";
+      String lado ="|" + repetir(' ', ancho) + "|\n";
+
+      String caja = tapa;
+      for (int i = 1; i <= alto; i++){
+          caja += tapa;
+      }
+      caja += tapa;
+      return caja;
     }
 
     /**
@@ -80,7 +87,10 @@ public class PintorEtiquetas {
      * ("" si veces es 0)
      */
     private String repetir(char caracter, int veces) {
-        // TODO
-        return "";
+        String texto = "";
+        for (int i = 1; i <= veces; i++){
+            texto += caracter;
+        }
+        return texto;
     }
 }
