@@ -53,8 +53,11 @@ public class CalculadoraEnvios {
      * dinero (0 si no llega ni para un kilo)
      */
     public int calcularKilosMaximos(double presupuesto) {
-        // TODO
-        return 0;
+       int i = 1;
+       while (calcularPrecio(i) <= presupuesto){
+        i++;
+       }
+       return i - 1;
     }
 
     /**
@@ -69,17 +72,33 @@ public class CalculadoraEnvios {
      * @return los días naturales hasta la entrega
      */
     public int calcularDiasNaturales(int diaRegistro, int plazoHabiles) {
-        // TODO
-        return 0;
+        int dias = 0;
+
+        while (plazoHabiles > 0) {
+            dias++;
+            diaRegistro++;
+            if (diaRegistro > DOMINGO) {
+                diaRegistro = 1;
+            }
+
+            if (diaRegistro < SABADO) {
+                plazoHabiles--;
+            }
+        }
+        return dias;
     }
 
     /**
      * @return el día de la semana de la entrega (1 a 7)
      */
     public int calcularDiaEntrega(int diaRegistro, int plazoHabiles) {
-        // TODO
-        return 0;
-    }
+     int dias = calcularDiasNaturales(diaRegistro, plazoHabiles);
 
-    // Puedes añadir métodos privados de ayuda
+     int dia = diaRegistro + dias;
+     while (dia > DOMINGO){
+         dia -= 7;
+     }
+     return dia;
+
+    }
 }
