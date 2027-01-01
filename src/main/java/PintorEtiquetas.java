@@ -69,8 +69,28 @@ public class PintorEtiquetas {
      * </pre>
      */
     public String dibujarCodigoBarras(int codigo, int altura) {
-        // TODO
-        return "";
+        int divisor = 1;
+        while (codigo / divisor >= 10){
+            divisor *= 10;
+        }
+
+        String linea = "";
+
+        while (divisor > 0){
+            int cifra = (codigo /divisor ) % 10 ;
+            linea += repetir('|', cifra + 1);
+
+            if (divisor > 1){
+                linea += " ";
+            }
+            divisor /= 10;
+        }
+        String barras = "";
+        for (int i =1; i <= altura; i++){
+            barras += linea + "\n";
+        }
+        barras += codigo + "\n";
+        return barras;
     }
 
     /**
