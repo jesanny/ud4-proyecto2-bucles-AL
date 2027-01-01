@@ -23,7 +23,7 @@ public class PintorEtiquetas {
 
       String caja = tapa;
       for (int i = 1; i <= alto; i++){
-          caja += tapa;
+          caja += lado;
       }
       caja += tapa;
       return caja;
