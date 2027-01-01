@@ -41,8 +41,18 @@ public class PintorEtiquetas {
      * </pre>
      */
     public String dibujarPila(int niveles) {
-        // TODO
-        return "";
+        String pila = "";
+
+        for (int i = 1; i <= niveles; i++) {
+
+            pila+= repetir(' ',(niveles - i) * 2);
+
+            for (int j = 1; j <= i; j++) {
+                pila += "[#]";
+            }
+            pila += "\n";
+        }
+        return pila;
     }
 
     /**
